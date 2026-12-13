@@ -18,9 +18,11 @@ GitHub push/tag ──► CI: lint + test + build ──► Docker build (3 stag
 |---|---|---|---|
 | `deps` | `node:22-bookworm-slim` (rich) | `npm ci` from lockfile (Node + ~133 MB `node_modules`) | No |
 | `builder` | `deps` | source, `lint && test && build` quality gate, `dist/` | No |
-| `runtime` | `nginxinc/nginx-unprivileged:1.27-alpine` | only `dist/` + `nginx.conf`, uid 101, port 8080 | **Yes — 76 MB** |
+| `runtime` | `nginxinc/nginx-unprivileged:1.31.7-alpine3.24` | only `dist/` + `nginx.conf`, uid 101, port 8080 | **Yes — 116 MB** |
 
-The rich Node stage exists only at build time (native deps, TypeScript, Vite, Vitest).
+The runtime stage runs `apk upgrade` at build time (as root, then back to uid 101)
+because published base images lag the Alpine security repo — Trivy/CI gates this
+(0 HIGH/CRITICAL at time of writing). The rich Node stage exists only at build time (native deps, TypeScript, Vite, Vitest).
 The final image carries none of it: no Node, no source, no devDependencies.
 
 ```bash
@@ -125,7 +127,7 @@ docker compose down && docker compose up -d   # restart
 Demo script (60 seconds): open the live URL → start a Tap session → answer a few
 notes → finish → show the score card + Download card → switch to Piano mode and
 play with the computer keyboard → (on `localhost`/HTTPS) Mic mode with a real phone
-piano app. Show the GitHub Actions green run and `docker images` (76 MB final vs the
+piano app. Show the GitHub Actions green run and `docker images` (116 MB final vs the
 133 MB builder `node_modules` that never ships).
 
 Screenshots to capture: home (light + dark), tap session, piano mode phone scroll,
@@ -134,7 +136,7 @@ summary card PNG, CI workflow run, `docker compose ps` healthy.
 Resume bullets you can honestly claim:
 
 - Shipped a PWA end-to-end: React/TypeScript/Vite, VexFlow notation, autocorrelation pitch detection, WebAudio synth — no backend.
-- Containerized with a 3-stage Dockerfile (rich Node builder → slim unprivileged nginx runtime, 76 MB), read-only FS, dropped caps, resource limits, healthchecks.
+- Containerized with a 3-stage Dockerfile (rich Node builder → slim unprivileged nginx runtime, 116 MB), read-only FS, dropped caps, resource limits, healthchecks.
 - Hardened nginx: CSP/Permissions-Policy/X-Frame-Options, immutable hashed-asset caching, gzip, SPA fallback with strict 404s.
 - CI/CD on GitHub Actions: lint+test+build gate baked into the image build, live smoke tests, Trivy vulnerability scanning, GHCR releases from semver tags, SSH deploy with pinned host key + environment approval, one-command rollback by image tag.
 

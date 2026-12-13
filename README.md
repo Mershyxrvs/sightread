@@ -36,7 +36,7 @@ npm run build      # static output in dist/
 npm run preview    # preview the production build
 ```
 
-Or with Docker (multi-stage: rich Node builder → slim unprivileged nginx, ~76 MB):
+Or with Docker (multi-stage: rich Node builder → slim unprivileged nginx, ~116 MB):
 
 ```bash
 docker compose up -d --build   # http://localhost:8080 (health: /healthz)
