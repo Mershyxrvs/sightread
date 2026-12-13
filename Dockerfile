@@ -20,7 +20,15 @@ COPY . .
 RUN npm run lint && npm test && npm run build
 
 # ---------- stage 3: runtime (minimal) ----------
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24 AS runtime
+# Base images lag the Alpine security repo (Trivy caught busybox/zlib HIGHs
+# with fixes already published). Patch OS packages at build time, then drop
+# straight back to the unprivileged user. Trade-off: builds pick up security
+# fixes without a base-image bump (slightly non-reproducible — the Trivy
+# gate in CI is what keeps this honest).
+USER root
+RUN apk upgrade --no-cache
+USER 101
 
 LABEL org.opencontainers.image.title="SightRead" \
       org.opencontainers.image.description="Sight-reading practice PWA (static Vite/React app served by nginx)" \
