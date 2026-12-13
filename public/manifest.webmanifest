@@ -1,0 +1,31 @@
+{
+  "name": "SightRead \u2014 Sight-Reading Practice",
+  "short_name": "SightRead",
+  "description": "Practise treble and bass note reading by tapping, playing the on-screen piano, or playing a real piano your microphone listens to.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8F3F0",
+  "theme_color": "#36D7F7",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
