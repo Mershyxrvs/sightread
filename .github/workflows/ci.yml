@@ -65,7 +65,7 @@ jobs:
           curl -fsSI http://127.0.0.1:8080/ | grep -i "^permissions-policy:" | grep -q "microphone=(self)"
           docker rm -f sightread-ci
       - name: Scan image (Trivy — fail on HIGH/CRITICAL)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: sightread:ci
           severity: HIGH,CRITICAL
