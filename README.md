@@ -117,7 +117,3 @@ docker-compose.yml
 
 Feature specs and ticket breakdowns live in `SPEC.md`, `SPEC-REDESIGN.md`,
 `SPEC-PIANO.md`, and `.scratch/sightread/issues/`.
-
----
-
-SightRead · by Mershy
