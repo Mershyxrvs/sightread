@@ -384,7 +384,7 @@ export default function App({ initialSettings }: AppProps) {
         </Suspense>
       </main>
       <footer className="relative z-10 mt-auto pt-8 text-center text-xs font-semibold" style={{ color: 'var(--muted)' }}>
-        SightRead · practice a little every day — Made with love by Mershy
+        SightRead · by Mershy
       </footer>
     </div>
   );
