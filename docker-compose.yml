@@ -2,12 +2,16 @@ name: sightread
 
 services:
   app:
+    container_name: sightread
+    networks:
+      - default
+      - caddy-net
     build:
       context: .
       dockerfile: Dockerfile
     image: ${SIGHTREAD_IMAGE:-sightread}:${IMAGE_TAG:-local}
     ports:
-      - "${APP_PORT:-8080}:8080"
+      - "127.0.0.1:${APP_PORT:-8083}:8080"
     restart: unless-stopped
     # Defense in depth: root filesystem read-only (nginx-unprivileged only needs
     # /tmp for temp paths), no privilege escalation, no Linux capabilities.
@@ -34,3 +38,7 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+networks:
+  caddy-net:
+    external: true
