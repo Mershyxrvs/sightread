@@ -27,7 +27,7 @@ FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24 AS runtime
 # fixes without a base-image bump (slightly non-reproducible — the Trivy
 # gate in CI is what keeps this honest).
 USER root
-RUN apk upgrade --no-cache
+RUN apk upgrade --no-cache && apk add --no-cache --upgrade busybox
 USER 101
 
 LABEL org.opencontainers.image.title="SightRead" \
