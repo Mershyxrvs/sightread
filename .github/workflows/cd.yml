@@ -114,5 +114,5 @@ jobs:
             "cd '${DEPLOY_PATH:-/opt/sightread}' \
              && docker pull '${IMAGE_NAME}:${IMAGE_TAG}' \
              && SIGHTREAD_IMAGE='${IMAGE_NAME}' IMAGE_TAG='${IMAGE_TAG}' docker compose up -d \
-             && for i in \$(seq 1 15); do curl -fsS http://127.0.0.1:8080/healthz && break || sleep 2; done \
-             && curl -fsS http://127.0.0.1:8080/healthz | grep -qx ok"
+             && for i in \$(seq 1 15); do curl -fsS http://127.0.0.1:8083/healthz && break || sleep 2; done \
+             && curl -fsS http://127.0.0.1:8083/healthz | grep -qx ok"
